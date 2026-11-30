@@ -11,7 +11,6 @@ import {countryName, pickLanguage} from "@/utils/localized.ts";
 import CountUp from "@/components/CountUp/CountUp.tsx";
 import {flightArc, formatCoordinates} from "@/utils/map.ts";
 import {getYear} from "@/utils/format.ts";
-import {ALL_FILTER} from "@/utils/journey.ts";
 import type {Trip} from "@/lib/trips.ts";
 import "leaflet/dist/leaflet.css";
 import "./TravelMap.css";
@@ -37,11 +36,6 @@ const hereIcon = L.divIcon({
 
 const countUnique = (values: string[]) => new Set(values).size
 
-const boundsOptions = {
-    paddingTopLeft: [48, 64] as [number, number],
-    paddingBottomRight: [48, 48] as [number, number],
-    maxZoom: 5,
-}
 const focusBoundsOptions = {
     paddingTopLeft: [40, 80] as [number, number],
     paddingBottomRight: [40, 76] as [number, number],
@@ -85,48 +79,45 @@ const TravelMap = () => {
         ...journeys.filter((journey) => !journeysInTrips.has(journey.id)).map((journey) => getYear(journey.startDate)),
     ])).sort().reverse(), [trips, journeys, journeysInTrips])
 
-    const year = chosenYear ?? years[0] ?? ALL_FILTER
-    const showsAllYears = year === ALL_FILTER
+    const year = chosenYear ?? years[0]
 
     const visibleTrips = useMemo(
-        () => showsAllYears ? trips : trips.filter((trip) => trip.year === year),
-        [trips, year, showsAllYears])
+        () => trips.filter((trip) => trip.year === year),
+        [trips, year]
+    )
 
     const visibleJourneys = useMemo(() => {
-        if (showsAllYears) return journeys
         const inVisibleTrips = new Set(visibleTrips.flatMap((trip) => trip.stops.map((stop) => stop.journeyId)))
         return journeys.filter((journey) => inVisibleTrips.has(journey.id)
             || (!journeysInTrips.has(journey.id) && getYear(journey.startDate) === year))
-    }, [journeys, visibleTrips, journeysInTrips, year, showsAllYears])
+    }, [journeys, visibleTrips, journeysInTrips, year])
 
     const paths = useMemo(
         () => visibleTrips.map((trip, index) => ({trip, legs: tripLegs(trip, index)})),
         [visibleTrips])
 
     const stopovers = useMemo(() => {
-        if (showsAllYears) return []
         const pinned = new Set(visibleJourneys.map((journey) => journey.id))
         return visibleTrips.flatMap((trip) => trip.stops
             .filter((stop) => !(stop.journeyId && pinned.has(stop.journeyId)) && !samePlace(stop, currentLocation))
             .map((stop) => ({trip, stop})))
-    }, [visibleTrips, visibleJourneys, showsAllYears])
+    }, [visibleTrips, visibleJourneys])
 
     const bounds = useMemo(() => {
-        const points: LatLngTuple[] = showsAllYears
-            ? [...journeys.map((journey): LatLngTuple => [journey.lat, journey.lng]), [currentLocation.lat, currentLocation.lng]]
-            : [
+        const points: LatLngTuple[] = [
                 ...visibleJourneys.map((journey): LatLngTuple => [journey.lat, journey.lng]),
-                ...paths.flatMap(({legs}) => legs.flatMap((leg) => leg.positions)),
+                ...paths.flatMap(({legs}) =>
+                  legs.flatMap((leg) => leg.positions)),
             ]
         if (points.length === 0) points.push([currentLocation.lat, currentLocation.lng])
         return L.latLngBounds(points)
-    }, [journeys, visibleJourneys, paths, showsAllYears])
+    }, [journeys, visibleJourneys, paths])
 
     const boundsKey = bounds.toBBoxString()
 
     useEffect(() => {
         if (!map) return
-        const options = showsAllYears ? boundsOptions : focusBoundsOptions
+        const options = focusBoundsOptions
         if (prefersReducedMotion()) map.fitBounds(bounds, options)
         else map.flyToBounds(bounds, {...options, duration: 0.9})
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -147,10 +138,10 @@ const TravelMap = () => {
 
     const pathStyle = (trip: Trip, isFlight: boolean) => {
         const isHighlighted = highlightedTrip === trip.id
-        const isFaded = showsAllYears ? !isHighlighted : highlightedTrip !== null && !isHighlighted
+        const isFaded = highlightedTrip !== null && !isHighlighted
         return {
             color: trip.color,
-            weight: isHighlighted ? 3.5 : showsAllYears ? 1.5 : 2.5,
+            weight: isHighlighted ? 3.5 : 2.5,
             opacity: isFaded ? 0.22 : 0.9,
             dashArray: isFlight ? '1 7' : undefined,
             lineCap: 'round' as const,
@@ -203,7 +194,7 @@ const TravelMap = () => {
                             zoomSnap={0.5}
                             maxBounds={[[-85, -180], [85, 180]]}
                             maxBoundsViscosity={1}
-                            boundsOptions={showsAllYears ? boundsOptions : focusBoundsOptions}
+                            boundsOptions={focusBoundsOptions}
                             scrollWheelZoom={false}
                             zoomControl={false}
                             dragging={!L.Browser.mobile}>
@@ -276,19 +267,20 @@ const TravelMap = () => {
                         )}
                         {status !== 'loading' && years.length > 0 && (
                             <div className="map-years" role="group" aria-label={t('map.filter.label')}>
-                                {[ALL_FILTER, ...years].map((value) => (
+                                {years.map((value) => (
                                     <button
                                         key={value}
                                         type="button"
                                         className="map-year meta-label"
                                         aria-pressed={year === value}
-                                        onClick={() => chooseYear(value)}>
-                                        {value === ALL_FILTER ? t('journeys.filter.allYears') : value}
+                                        onClick={() => chooseYear(value)}
+                                    >
+                                        {value}
                                     </button>
                                 ))}
                             </div>
                         )}
-                        {!showsAllYears && visibleTrips.length > 0 && (
+                        {visibleTrips.length > 0 && (
                             <ul className="map-legend" aria-label={t('map.legend')}>
                                 {visibleTrips.map((trip, index) => (
                                     <li key={trip.id}>
