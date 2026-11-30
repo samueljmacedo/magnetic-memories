@@ -28,7 +28,11 @@ export const journeyType = defineType({
         }),
         defineField({
             name: 'endDate',
-            type: 'date'
+            type: 'date',
+            validation: (rule) => rule.custom((endDate, context) => {
+                const startDate = (context.document as {startDate?: string} | undefined)?.startDate
+                return !endDate || !startDate || endDate >= startDate ? true : 'The end date is before the start date.'
+            }),
         }),
         defineField({
             name: 'location',

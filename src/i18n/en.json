@@ -45,7 +45,7 @@
     "eyebrow": "The travel diaries",
     "title": {
       "p1": "Journeys & ",
-      "p2":"memories"
+      "p2": "memories"
     },
     "filter": {
       "allYears": "All years",
@@ -67,8 +67,13 @@
       "cities": "Cities",
       "continents": "Continents",
       "current": "Currently here",
-      "here": "I'm here"
-    }
+      "here": "I'm here",
+      "stopover": "Stopover"
+    },
+    "filter": {
+      "label": "Filter the map by year"
+    },
+    "legend": "Trips this year"
   },
   "visitors": {
     "eyebrow": "Where my visitors come from",
@@ -88,10 +93,11 @@
     "Netherlands": "Netherlands",
     "Belgium": "Belgium",
     "France": "France",
-    "Brazil": "Brazil"
+    "Brazil": "Brazil",
+    "Germany": "Germany"
   },
   "gallery": {
-    "eyebrow":  "Gallery",
+    "eyebrow": "Gallery",
     "seeMore": "See more pictures",
     "count_one": "{{count}} picture",
     "count_other": "{{count}} pictures",

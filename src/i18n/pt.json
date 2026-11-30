@@ -42,7 +42,7 @@
     "eyebrow": "Diário de viagem",
     "title": {
       "p1": "Aventuras & ",
-      "p2":"memórias"
+      "p2": "memórias"
     },
     "filter": {
       "allYears": "Todos os anos",
@@ -64,8 +64,13 @@
       "cities": "Cidades",
       "continents": "Continentes",
       "current": "Atualmente aqui",
-      "here": "Estou aqui"
-    }
+      "here": "Estou aqui",
+      "stopover": "Escala"
+    },
+    "filter": {
+      "label": "Filtrar o mapa por ano"
+    },
+    "legend": "Viagens deste ano"
   },
   "visitors": {
     "eyebrow": "De onde vem meus visitantes",
@@ -85,10 +90,11 @@
     "Netherlands": "Holanda",
     "Belgium": "Bélgica",
     "France": "França",
-    "Brazil": "Brasil"
+    "Brazil": "Brasil",
+    "Germany": "Alemanha"
   },
   "gallery": {
-    "eyebrow":  "Galeria",
+    "eyebrow": "Galeria",
     "seeMore": "Veja mais fotos",
     "count_one": "{{count}} fotos",
     "count_other": "{{count}} fotos",
