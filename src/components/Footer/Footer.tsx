@@ -38,7 +38,7 @@ const Footer = () => {
                   proximity={250}
                   autoAnimate={true}
                 >
-                    <ArrowUpRight size={"20"}/> Hire me
+                    <ArrowUpRight size={"20"}/>{t('footer.hireMe')}
                 </SpecularButton>
             </div>
         </footer>

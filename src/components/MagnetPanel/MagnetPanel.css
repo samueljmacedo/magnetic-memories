@@ -29,7 +29,7 @@
 
 .magnet-section__subtitle {
   margin: 14px 0 0;
-  color: #68736a;
+  color: var(--color-text-muted);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 19px;
   font-style: italic;
@@ -159,8 +159,6 @@
 }
 
 .magnet-item__badge {
-  --badge-bg: #26215c;
-  --badge-fg: #fac775;
   position: absolute;
   z-index: 4;
   bottom: -14px;
@@ -170,8 +168,8 @@
   gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: var(--badge-bg);
-  color: var(--badge-fg);
+  background: var(--color-primary);
+  color: var(--color-surface);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .14em;
