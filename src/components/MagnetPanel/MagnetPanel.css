@@ -149,6 +149,54 @@
   .magnet-item__zone--br:hover ~ .magnet-item__object { --tilt-x: -12deg; --tilt-y: 8deg; }
 }
 
+.magnet-item__badge {
+  --badge-bg: #26215c;
+  --badge-fg: #fac775;
+  position: absolute;
+  z-index: 4;
+  bottom: -14px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 10px rgba(38, 33, 92, .3);
+  transition: opacity 250ms ease;
+}
+
+.magnet-item__badge-star,
+.magnet-item__badge-twinkle {
+  display: inline-block;
+  font-size: 12px;
+}
+
+.magnet-item__badge-star { animation: magnet-badge-spin 3s linear infinite; }
+.magnet-item__badge-twinkle { animation: magnet-badge-twinkle 1.2s ease-in-out infinite; }
+
+@keyframes magnet-badge-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes magnet-badge-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .4; transform: scale(.7); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .magnet-item:hover .magnet-item__badge,
+  .magnet-item:focus-visible .magnet-item__badge { opacity: 0; }
+}
+
 .magnet-item:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 8px;
@@ -295,5 +343,8 @@
 @media (prefers-reduced-motion: reduce) {
   .magnet-item__object,
   .magnet-item__shine,
-  .magnet-dialog { transition: none; animation: none; }
+  .magnet-dialog,
+  .magnet-item__badge,
+  .magnet-item__badge-star,
+  .magnet-item__badge-twinkle { transition: none; animation: none; }
 }

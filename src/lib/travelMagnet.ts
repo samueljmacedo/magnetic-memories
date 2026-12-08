@@ -10,6 +10,7 @@ export type TravelMagnet = {
     city: string
     country: string
     year: string
+    isNew?: boolean
 }
 
 type SanityJourney = {
@@ -24,6 +25,7 @@ type SanityTravelMagnet = {
     title?: string
     image: SanityImageSource
     journey: SanityJourney
+    isNew?: boolean
 }
 
 const TRAVEL_MAGNET_QUERY = `*[_type == "travelMagnet"
@@ -38,7 +40,8 @@ const TRAVEL_MAGNET_QUERY = `*[_type == "travelMagnet"
         startDate
     },
     title,
-    image
+    image,
+    isNew
 }`
 
 const fromSanity = (doc: SanityTravelMagnet): TravelMagnet => ({
@@ -47,6 +50,7 @@ const fromSanity = (doc: SanityTravelMagnet): TravelMagnet => ({
     city: doc.journey.city,
     country: doc.journey.country,
     year: getYear(doc.journey.startDate),
+    isNew: doc.isNew ?? false,
     image: urlFor(doc.image).width(1000).fit('max').auto('format').url(),
 })
 

@@ -20,5 +20,12 @@ export const travelMagnetType = defineType({
             type: 'reference',
             to:[{ type: 'journey' }]
         }),
+        defineField({
+            name: 'isNew',
+            type: 'boolean',
+            title: 'New',
+            description: 'Shows a "NEW" badge on this magnet in the collection.',
+            initialValue: false,
+        }),
     ]
 });

@@ -47,11 +47,18 @@ export default function MagnetPanel() {
                 "--magnet-image": `url("${magnet.image}")`,
               } as React.CSSProperties}
               onClick={() => setSelected(magnet)}
-              aria-label={`View ${magnet.city}${magnet.country ? `, ${magnet.country}` : ""} magnet`}
+              aria-label={`View ${magnet.city}${magnet.country ? `, ${magnet.country}` : ""} magnet${magnet.isNew ? ` (${t('magnets.new')})` : ""}`}
             >
               {TILT_ZONES.map(zone => (
                 <span className={`magnet-item__zone magnet-item__zone--${zone}`} key={zone} aria-hidden="true" />
               ))}
+              {magnet.isNew && (
+                <span className="magnet-item__badge" aria-hidden="true">
+                  <span className="magnet-item__badge-star">✳</span>
+                  {t('magnets.new')}
+                  <span className="magnet-item__badge-twinkle">✦</span>
+                </span>
+              )}
               <span className="magnet-item__object">
                 <img
                     src={magnet.image}
