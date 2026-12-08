@@ -37,7 +37,8 @@
   "magnets": {
     "eyebrow": "LA COLLECTION D'AIMANTS",
     "title": "Des petits souvenirs de partout",
-    "new": "NOUVEAU"
+    "new": "NOUVEAU",
+    "hint": "Cliquez ou touchez un aimant pour le voir de plus près"
   },
   "journeys": {
     "eyebrow": "Journal de voyage",

@@ -30,8 +30,17 @@
 .magnet-section__subtitle {
   margin: 14px 0 0;
   color: #68736a;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+  letter-spacing: .015em;
+}
+
+.magnet-section__subtitle-star {
+  margin-right: 8px;
+  color: var(--color-accent);
+  font-style: normal;
   font-size: 14px;
-  letter-spacing: .025em;
 }
 
 .magnet-board {

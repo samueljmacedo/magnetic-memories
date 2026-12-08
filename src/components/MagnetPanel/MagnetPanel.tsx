@@ -31,6 +31,10 @@ export default function MagnetPanel() {
       <header className="magnet-section__header">
         <p className="eyebrow">{t('magnets.eyebrow')}</p>
         <h2 id="magnet-heading">{t('magnets.title')}</h2>
+        <p className="magnet-section__subtitle">
+          <span className="magnet-section__subtitle-star" aria-hidden="true">✳</span>
+          {t('magnets.hint')}
+        </p>
       </header>
 
       <div className="magnet-board">
